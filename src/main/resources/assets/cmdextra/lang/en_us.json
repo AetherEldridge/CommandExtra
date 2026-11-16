@@ -1,22 +1,22 @@
 {
-  "commands.mnocmdextra.executer_not_found": "Executer Not Found",
-  "commands.mnocmdextra.tp2p.toplayer": "%s has been teleported back to %s.",
-  "commands.mnocmdextra.tp2p.back": "%s has been teleported back to where s/he comes.",
-  "commands.mnocmdextra.tp2p.memorized": "Memorized the position where %s is. Will be back here next time using \"§6/tp2p back§r\".",
-  "commands.mnocmdextra.tp2p.tolastdeath": "%s has been teleported back to where s/he died last time.",
-  "commands.mnocmdextra.tp2p.spawnpoint": "%s has been teleported back to his/her spawnpoint.",
-  "commands.mnocmdextra.tp2p.home": "%s has been teleported to his/her base.",
-  "commands.mnocmdextra.tp2p.help": "Usage:\n\"/tp2p <player>\": Teleport yourself to the given player.\n\"/tp2p back\": Teleport back to the position where you ran \"/tp2p <player>\" or \"/tp2p spawnpoint\" last time.\n\"/tp2p memorize\": Memorize the current position.\n\"/tp2p spawnpoint\": Teleport yourself to your spawnpoint.\n\"/tp2p death\": Teleport to where you died last time. Warning: Deadly danger may still exist!",
+  "commands.cmdextra.executer_not_found": "Executer Not Found",
+  "commands.cmdextra.tp2p.toplayer": "%s has been teleported back to %s.",
+  "commands.cmdextra.tp2p.back": "%s has been teleported back to where s/he comes.",
+  "commands.cmdextra.tp2p.memorized": "Memorized the position where %s is. Will be back here next time using \"§6/tp2p back§r\".",
+  "commands.cmdextra.tp2p.tolastdeath": "%s has been teleported back to where s/he died last time.",
+  "commands.cmdextra.tp2p.spawnpoint": "%s has been teleported back to his/her spawnpoint.",
+  "commands.cmdextra.tp2p.home": "%s has been teleported to his/her base.",
+  "commands.cmdextra.tp2p.help": "Usage:\n\"/tp2p <player>\": Teleport yourself to the given player.\n\"/tp2p back\": Teleport back to the position where you ran \"/tp2p <player>\" or \"/tp2p spawnpoint\" last time.\n\"/tp2p memorize\": Memorize the current position.\n\"/tp2p spawnpoint\": Teleport yourself to your spawnpoint.\n\"/tp2p death\": Teleport to where you died last time. Warning: Deadly danger may still exist!",
 
-  "commands.mnocmdextra.suicide.warning": "§6Warning: If the server will not keep players' inventory, your items may disappear.§r\n If you insist to suicide, type \"/suicide ignore_warning\"",
+  "commands.cmdextra.suicide.warning": "§6Warning: If the server will not keep players' inventory, your items may disappear.§r\n If you insist to suicide, type \"/suicide ignore_warning\"",
 
-  "commands.mnocmdextra.banned_item.illegal_item_removed": "%s is an illegal item in this server.",
+  "commands.cmdextra.banned_item.illegal_item_removed": "%s is an illegal item in this server.",
 
-  "commands.mnocmdextra.success": "Wrote %1$s entries in %2$s file(s) to %3$s",
-  "commands.mnocmdextra.unknown_namespace": "Unknown namespace: %s",
-  "commands.mnocmdextra.unknown_type": "Unknown registry type: %s",
-  "commands.mnocmdextra.ambiguous_type": "Registry type '%1$s' is ambiguous: %2$s",
-  "commands.mnocmdextra.write_failed": "Failed to write the registry list: %s",
+  "commands.cmdextra.success": "Wrote %1$s entries in %2$s file(s) to %3$s",
+  "commands.cmdextra.unknown_namespace": "Unknown namespace: %s",
+  "commands.cmdextra.unknown_type": "Unknown registry type: %s",
+  "commands.cmdextra.ambiguous_type": "Registry type '%1$s' is ambiguous: %2$s",
+  "commands.cmdextra.write_failed": "Failed to write the registry list: %s",
 
-  "commands.mnocmdextra.tpdim.to": "%s has been teleported to %s in %s."
+  "commands.cmdextra.tpdim.to": "%s has been teleported to %s in %s."
 }

@@ -39,7 +39,7 @@ public class Tp2pCommand
 		Player executer = context.getSource( ).getPlayer( );
 		if( executer == null )
 		{
-			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 			return 0;
 		}
 		
@@ -56,7 +56,7 @@ public class Tp2pCommand
 			0,
 			0
 		);
-		executer.sendSystemMessage( Component.translatable( "commands.mnocmdextra.tp2p.toplayer", executer.getName( ), target.getName( ) ) );
+		executer.sendSystemMessage( Component.translatable( "commands.cmdextra.tp2p.toplayer", executer.getName( ), target.getName( ) ) );
 		
 		return 1;
 	}
@@ -66,7 +66,7 @@ public class Tp2pCommand
 		Player executer = context.getSource( ).getPlayer( );
 		if( executer == null )
 		{
-			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 			return 0;
 		}
 		
@@ -74,7 +74,7 @@ public class Tp2pCommand
 		ServerLevel dim = OriPosCap.get( executer, OriPosCap.LAST_TP ).getB( );
 		
 		executer.teleportTo( dim, to.x, to.y, to.z, EnumSet.noneOf( RelativeMovement.class ), 0, 0 );
-		executer.sendSystemMessage( Component.translatable( "commands.mnocmdextra.tp2p.back", executer.getName( ) ) );
+		executer.sendSystemMessage( Component.translatable( "commands.cmdextra.tp2p.back", executer.getName( ) ) );
 		
 		return 1;
 	}
@@ -84,7 +84,7 @@ public class Tp2pCommand
 		ServerPlayer executer = context.getSource( ).getPlayer( );
 		if( executer == null )
 		{
-			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 			return 0;
 		}
 		
@@ -94,7 +94,7 @@ public class Tp2pCommand
 		ServerLevel dim = context.getSource( ).getServer( ).getLevel( executer.getRespawnDimension( ) );
 		if( dim != null || bp != null ) executer.teleportTo( dim, bp.getX( ), bp.getY( ), bp.getZ( ), EnumSet.noneOf( RelativeMovement.class ), 0, 0 );
 		
-		executer.sendSystemMessage( Component.translatable( "commands.mnocmdextra.tp2p.spawnpoint", executer.getName( ) ) );
+		executer.sendSystemMessage( Component.translatable( "commands.cmdextra.tp2p.spawnpoint", executer.getName( ) ) );
 		
 		return 1;
 	}
@@ -104,13 +104,13 @@ public class Tp2pCommand
 		Player executer = context.getSource( ).getPlayer( );
 		if( executer == null )
 		{
-			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 			return 0;
 		}
 		
 		OriPosCap.set( executer, OriPosCap.LAST_TP, executer.position( ), ( ServerLevel )executer.level( ) );
 		
-		executer.sendSystemMessage( Component.translatable( "commands.mnocmdextra.tp2p.memorized", executer.getName( ) ) );
+		executer.sendSystemMessage( Component.translatable( "commands.cmdextra.tp2p.memorized", executer.getName( ) ) );
 		
 		return 1;
 	}
@@ -120,11 +120,11 @@ public class Tp2pCommand
 		Player executer = context.getSource( ).getPlayer( );
 		if( executer == null )
 		{
-			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 			return 0;
 		}
 		
-		executer.sendSystemMessage( Component.translatable( "commands.mnocmdextra.tp2p.help" ) );
+		executer.sendSystemMessage( Component.translatable( "commands.cmdextra.tp2p.help" ) );
 		
 		return 1;
 	}
@@ -134,7 +134,7 @@ public class Tp2pCommand
 	//		ServerPlayer executer = context.getSource( ).getPlayer( );
 	//		if( executer == null )
 	//		{
-	//			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+	//			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 	//			return 0;
 	//		}
 	//
@@ -144,7 +144,7 @@ public class Tp2pCommand
 	//		ServerLevel dim = context.getSource( ).getServer( ).getLevel( executer.getRespawnDimension( ) );
 	//		if( dim != null || bp != null ) executer.teleportTo( dim , bp.getX( ) , bp.getY( ) , bp.getZ( ) , EnumSet.noneOf( RelativeMovement.class ) , 0 , 0 );
 	//
-	//		executer.sendSystemMessage( Component.translatable( "commands.mnocmdextra.tp2p.home" , executer.getName( ) ) );
+	//		executer.sendSystemMessage( Component.translatable( "commands.cmdextra.tp2p.home" , executer.getName( ) ) );
 	//
 	//		return 1;
 	//	}
@@ -154,7 +154,7 @@ public class Tp2pCommand
 		Player executer = context.getSource( ).getPlayer( );
 		if( executer == null )
 		{
-			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 			return 0;
 		}
 		
@@ -162,7 +162,7 @@ public class Tp2pCommand
 		ServerLevel dim = OriPosCap.get( executer, OriPosCap.LAST_DEATH ).getB( );
 		
 		executer.teleportTo( dim, to.x, to.y, to.z, EnumSet.noneOf( RelativeMovement.class ), 0, 0 );
-		executer.sendSystemMessage( Component.translatable( "commands.mnocmdextra.tp2p.tolastdeath", executer.getName( ) ) );
+		executer.sendSystemMessage( Component.translatable( "commands.cmdextra.tp2p.tolastdeath", executer.getName( ) ) );
 		
 		return 1;
 	}

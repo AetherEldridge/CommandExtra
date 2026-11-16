@@ -64,7 +64,7 @@ public class RegListCommand
 			namespace = catalog.findNamespace( namespaceArgument );
 			if( namespace == null )
 			{
-				source.sendFailure( Component.translatable( "commands.mnocmdextra.unknown_namespace", namespaceArgument ) );
+				source.sendFailure( Component.translatable( "commands.cmdextra.unknown_namespace", namespaceArgument ) );
 				return 0;
 			}
 		}
@@ -79,14 +79,14 @@ public class RegListCommand
 			List< RegistryType > matches = catalog.findTypes( typeArgument );
 			if( matches.isEmpty( ) )
 			{
-				source.sendFailure( Component.translatable( "commands.mnocmdextra.unknown_type", typeArgument ) );
+				source.sendFailure( Component.translatable( "commands.cmdextra.unknown_type", typeArgument ) );
 				return 0;
 			}
 			
 			if( matches.size( ) > 1 )
 			{
 				String candidates = matches.stream( ).map( RegistryType::id ).map( ResourceLocation::toString ).sorted( ).collect( Collectors.joining( ", " ) );
-				source.sendFailure( Component.translatable( "commands.mnocmdextra.ambiguous_type", typeArgument, candidates ) );
+				source.sendFailure( Component.translatable( "commands.cmdextra.ambiguous_type", typeArgument, candidates ) );
 				return 0;
 			}
 			
@@ -101,14 +101,14 @@ public class RegListCommand
 			String displayPath = displayPath( output );
 			int entries = result.entries( );
 			int files = result.files( );
-			source.sendSuccess( ( ) -> Component.translatable( "commands.mnocmdextra.success", entries, files, displayPath ), false );
+			source.sendSuccess( ( ) -> Component.translatable( "commands.cmdextra.success", entries, files, displayPath ), false );
 			return 1;
 		}
 		catch( Exception exception )
 		{
 			CmdExtra.LOGGER.error( "Failed to write the registry list", exception );
 			String message = exception.getMessage( ) == null ? exception.getClass( ).getSimpleName( ) : exception.getMessage( );
-			source.sendFailure( Component.translatable( "commands.mnocmdextra.write_failed", message ) );
+			source.sendFailure( Component.translatable( "commands.cmdextra.write_failed", message ) );
 			return 0;
 		}
 	}

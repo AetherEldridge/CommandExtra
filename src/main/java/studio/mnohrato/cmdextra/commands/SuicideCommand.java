@@ -22,7 +22,7 @@ public class SuicideCommand
 		Player executer = context.getSource( ).getPlayer( );
 		if( executer == null )
 		{
-			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 			return 0;
 		}
 		

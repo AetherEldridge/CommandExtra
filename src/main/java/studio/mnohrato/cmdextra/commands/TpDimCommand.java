@@ -35,7 +35,7 @@ public class TpDimCommand
 		Player executer = context.getSource( ).getPlayer( );
 		if( executer == null )
 		{
-			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.mnocmdextra.executer_not_found" ) );
+			context.getSource( ).getServer( ).sendSystemMessage( Component.translatable( "commands.cmdextra.executer_not_found" ) );
 			return 0;
 		}
 		
@@ -43,7 +43,7 @@ public class TpDimCommand
 		ServerLevel target = DimensionArgument.getDimension( context, "target" );
 		
 		executer.teleportTo( target, pos.x, pos.y, pos.z, EnumSet.noneOf( RelativeMovement.class ), 0, 0 );
-		executer.sendSystemMessage( Component.translatable( "commands.mnocmdextra.tpdim.to", executer.getName( ), pos.toString( ), target.dimension( ).location( ).toString( ) ) );
+		executer.sendSystemMessage( Component.translatable( "commands.cmdextra.tpdim.to", executer.getName( ), pos.toString( ), target.dimension( ).location( ).toString( ) ) );
 		
 		return 1;
 	}

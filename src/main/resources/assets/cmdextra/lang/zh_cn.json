@@ -1,22 +1,22 @@
 {
-  "commands.mnocmdextra.executer_not_found": "Executer Not Found",
-  "commands.mnocmdextra.tp2p.toplayer": "%s 传送到了 %s 处。",
-  "commands.mnocmdextra.tp2p.back": "%s 传送到了他来时的地方。",
-  "commands.mnocmdextra.tp2p.memorized": "记住了 %s 的位置，下一次使用“§6/tp2p back§r”时将返回到此处。",
-  "commands.mnocmdextra.tp2p.tolastdeath": "%s 传送到了上次离世的地方。",
-  "commands.mnocmdextra.tp2p.spawnpoint": "%s 传送到了他的重生点。",
-  "commands.mnocmdextra.tp2p.home": "%s 传送到了他的基地。",
-  "commands.mnocmdextra.tp2p.help": "用法：\n\"/tp2p <玩家>\": 传送到指定玩家的位置。\n\"/tp2p back\": 回到上次执行\"/tp2p <玩家>\"或\"/tp2p spawnpoint\"时的位置。\n\"/tp2p memorize\": 记住当前位置。\n\"/tp2p spawnpoint\": 传送到重生点。\n\"/tp2p death\": 传送到上次死亡的位置。注意：致命危险可能仍然存在！",
+  "commands.cmdextra.executer_not_found": "Executer Not Found",
+  "commands.cmdextra.tp2p.toplayer": "%s 传送到了 %s 处。",
+  "commands.cmdextra.tp2p.back": "%s 传送到了他来时的地方。",
+  "commands.cmdextra.tp2p.memorized": "记住了 %s 的位置，下一次使用“§6/tp2p back§r”时将返回到此处。",
+  "commands.cmdextra.tp2p.tolastdeath": "%s 传送到了上次离世的地方。",
+  "commands.cmdextra.tp2p.spawnpoint": "%s 传送到了他的重生点。",
+  "commands.cmdextra.tp2p.home": "%s 传送到了他的基地。",
+  "commands.cmdextra.tp2p.help": "用法：\n\"/tp2p <玩家>\": 传送到指定玩家的位置。\n\"/tp2p back\": 回到上次执行\"/tp2p <玩家>\"或\"/tp2p spawnpoint\"时的位置。\n\"/tp2p memorize\": 记住当前位置。\n\"/tp2p spawnpoint\": 传送到重生点。\n\"/tp2p death\": 传送到上次死亡的位置。注意：致命危险可能仍然存在！",
 
-  "commands.mnocmdextra.suicide.warning": "§6警告：如果保留物品栏没有开启，您可能会丢失所有物品。§r\n 如果您已确认，请输入“/suicide ignore_warning”",
+  "commands.cmdextra.suicide.warning": "§6警告：如果保留物品栏没有开启，您可能会丢失所有物品。§r\n 如果您已确认，请输入“/suicide ignore_warning”",
 
-  "commands.mnocmdextra.banned_item.illegal_item_removed": "%s 在此服务器中已禁用。",
+  "commands.cmdextra.banned_item.illegal_item_removed": "%s 在此服务器中已禁用。",
 
-  "commands.mnocmdextra.success": "已将 %1$s 个条目写入 %2$s 个文件，输出位置：%3$s",
-  "commands.mnocmdextra.unknown_namespace": "未知的命名空间：%s",
-  "commands.mnocmdextra.unknown_type": "未知的注册类型：%s",
-  "commands.mnocmdextra.ambiguous_type": "注册类型“%1$s”存在歧义：%2$s",
-  "commands.mnocmdextra.write_failed": "写入注册项列表失败：%s",
+  "commands.cmdextra.success": "已将 %1$s 个条目写入 %2$s 个文件，输出位置：%3$s",
+  "commands.cmdextra.unknown_namespace": "未知的命名空间：%s",
+  "commands.cmdextra.unknown_type": "未知的注册类型：%s",
+  "commands.cmdextra.ambiguous_type": "注册类型“%1$s”存在歧义：%2$s",
+  "commands.cmdextra.write_failed": "写入注册项列表失败：%s",
 
-  "commands.mnocmdextra.tpdim.to": "%s 传送到了 %s，位于维度 %s."
+  "commands.cmdextra.tpdim.to": "%s 传送到了 %s，位于维度 %s."
 }
