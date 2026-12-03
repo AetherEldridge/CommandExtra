@@ -36,14 +36,18 @@ public abstract class RecipeManagerMixin
 	)
 	private void onApply( @NotNull Map< ResourceLocation, JsonElement > jsons, ResourceManager rm, ProfilerFiller pf, CallbackInfo ci )
 	{
-		if( !ORecipesCommand.getToggle( ) ) return;
+		if( !ORecipesCommand.getToggle( ) )
+		{
+			CmdExtra.LOGGER.info( "Feature disabled, run \"orecipes true\" to turn it on." );
+			return;
+		}
 		jsons.forEach( ( k, v ) -> {
 			Config.getOutputRecipes( ).forEach( pattern -> {
 				if( !k.toString( ).matches( pattern.toString( ) ) ) return;
 				CmdExtra.LOGGER.info( "Find recipe with id \"{}\" has the following data: \n{}", k, v );
 				try
 				{
-					Path output = FileOutput.outputDirectory( "reglist" );
+					Path output = FileOutput.outputDirectory( "orecipes" );
 					Path directory = output.resolve( k.getNamespace( ) );
 					Path file = directory.resolve( "recipes/%s.json".formatted( k.getPath( ) ) );
 					Files.createDirectories( file.getParent( ) );
