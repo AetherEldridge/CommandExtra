@@ -21,27 +21,32 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 
+@SuppressWarnings(
+	value = "NameDoesntMatchTargetClass"
+)
 @Mixin(
 	value = RecipeManager.class
 )
 public abstract class RecipeManagerMixin
 {
-	
-	
 	@Inject(
 		method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
 		at = @At(
 			value = "HEAD"
 		)
 	)
-	private void onApply( @NotNull Map< ResourceLocation, JsonElement > jsons, ResourceManager rm, ProfilerFiller pf, CallbackInfo ci )
+	private void onApply( @NotNull Map< ResourceLocation, JsonElement > json, ResourceManager rm, ProfilerFiller pf, CallbackInfo ci )
 	{
 		if( !ORecipesCommand.getToggle( ) )
 		{
-			CmdExtra.LOGGER.info( "Feature disabled, run \"orecipes true\" to turn it on." );
+			CmdExtra.LOGGER.info( "ORecipes feature disabled, run \"orecipes true\" to turn it on." );
 			return;
 		}
-		jsons.forEach( ( k, v ) -> {
+		for( Map.Entry< ResourceLocation, JsonElement > entry : json.entrySet( ) )
+		{
+			ResourceLocation k = entry.getKey( );
+			JsonElement v = entry.getValue( );
+			
 			Config.getOutputRecipes( ).forEach( pattern -> {
 				if( !k.toString( ).matches( pattern.toString( ) ) ) return;
 				CmdExtra.LOGGER.info( "Find recipe with id \"{}\" has the following data: \n{}", k, v );
@@ -62,6 +67,6 @@ public abstract class RecipeManagerMixin
 					CmdExtra.LOGGER.error( "Failed to output: ", exception );
 				}
 			} );
-		} );
+		}
 	}
 }
