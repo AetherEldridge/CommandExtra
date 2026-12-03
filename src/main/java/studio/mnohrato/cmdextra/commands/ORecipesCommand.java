@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class ORecipesCommand
 {
-	private static boolean toggle = false;
+	private static boolean enabled = false;
 	
 	public static LiteralArgumentBuilder< CommandSourceStack > build( )
 	{
@@ -26,25 +26,25 @@ public class ORecipesCommand
 	{
 		try
 		{
-			toggle = BoolArgumentType.getBool( context, "state" );
+			enabled = BoolArgumentType.getBool( context, "state" );
 		}
 		catch( IllegalArgumentException iaEx )
 		{
-			toggle = !toggle;
+			enabled = !enabled;
 		}
 		
 		Entity executer = context.getSource( ).getEntity( );
-		if( executer != null ) executer.sendSystemMessage( Component.translatable( "commands.cmdextra.orecipes.toggled_to", toggle ) );
+		if( executer != null ) executer.sendSystemMessage( Component.translatable( "commands.cmdextra.orecipes.toggled_to", enabled ) );
 		return 0;
 	}
 	
-	public static void setToggle( boolean toggle )
+	public static void setEnabled( boolean enabled )
 	{
-		ORecipesCommand.toggle = toggle;
+		ORecipesCommand.enabled = enabled;
 	}
 	
-	public static boolean getToggle( )
+	public static boolean isEnabled( )
 	{
-		return toggle;
+		return enabled;
 	}
 }

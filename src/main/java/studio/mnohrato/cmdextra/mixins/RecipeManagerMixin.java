@@ -37,7 +37,7 @@ public abstract class RecipeManagerMixin
 	)
 	private void onApply( @NotNull Map< ResourceLocation, JsonElement > json, ResourceManager rm, ProfilerFiller pf, CallbackInfo ci )
 	{
-		if( !ORecipesCommand.getToggle( ) )
+		if( !ORecipesCommand.isEnabled( ) )
 		{
 			CmdExtra.LOGGER.info( "ORecipes feature disabled, run \"orecipes true\" to turn it on." );
 			return;
