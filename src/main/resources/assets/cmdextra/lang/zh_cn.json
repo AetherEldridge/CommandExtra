@@ -18,5 +18,7 @@
   "commands.cmdextra.ambiguous_type": "注册类型“%1$s”存在歧义：%2$s",
   "commands.cmdextra.write_failed": "写入注册项列表失败：%s",
 
-  "commands.cmdextra.tpdim.to": "%s 传送到了 %s，位于维度 %s."
+  "commands.cmdextra.tpdim.to": "%s 传送到了 %s，位于维度 %s.",
+
+  "commands.cmdextra.orecipes.toggled_to": "输出已切换到 %s."
 }

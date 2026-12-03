@@ -11,14 +11,13 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLPaths;
 import org.jetbrains.annotations.NotNull;
 import studio.mnohrato.cmdextra.CmdExtra;
-import studio.mnohrato.cmdextra.Config;
-import studio.mnohrato.cmdextra.registry.RegistryCatalog;
-import studio.mnohrato.cmdextra.registry.RegistryExporter;
-import studio.mnohrato.cmdextra.registry.RegistryType;
+import studio.mnohrato.cmdextra.util.file.FileOutput;
+import studio.mnohrato.cmdextra.util.registry.RegistryCatalog;
+import studio.mnohrato.cmdextra.util.registry.RegistryExporter;
+import studio.mnohrato.cmdextra.util.registry.RegistryType;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -95,7 +94,7 @@ public class RegListCommand
 		
 		try
 		{
-			Path output = Config.outputDirectory( );
+			Path output = FileOutput.outputDirectory( "reglist" );
 			RegistryExporter.Result result = RegistryExporter.export( output, namespace, types, allNamespaces, allTypes );
 			
 			String displayPath = displayPath( output );

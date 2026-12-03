@@ -18,5 +18,7 @@
   "commands.cmdextra.ambiguous_type": "Registry type '%1$s' is ambiguous: %2$s",
   "commands.cmdextra.write_failed": "Failed to write the registry list: %s",
 
-  "commands.cmdextra.tpdim.to": "%s has been teleported to %s in %s."
+  "commands.cmdextra.tpdim.to": "%s has been teleported to %s in %s.",
+
+  "commands.cmdextra.orecipes.toggled_to": "Outputting recipes toggled to %s."
 }

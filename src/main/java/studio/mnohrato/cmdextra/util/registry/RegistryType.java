@@ -1,4 +1,4 @@
-package studio.mnohrato.cmdextra.registry;
+package studio.mnohrato.cmdextra.util.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;

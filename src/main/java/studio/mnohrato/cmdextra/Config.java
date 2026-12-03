@@ -3,77 +3,65 @@ package studio.mnohrato.cmdextra;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.fml.loading.FMLPaths;
 import org.jetbrains.annotations.NotNull;
 
-import java.nio.file.InvalidPathException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 public final class Config
 {
-	public static final String DEFAULT_OUTPUT_PATH = "local/registylist";
+	public static final String DEFAULT_OUTPUT_PATH = "local/cmdextra";
 	
 	private static final ForgeConfigSpec.Builder BUILDER;
 	private static final ForgeConfigSpec.ConfigValue< String > OUTPUT_PATH;
-//	private static final ForgeConfigSpec.BooleanValue USE_ROOT;
+	private static final ForgeConfigSpec.ConfigValue< List< ? extends String > > OUTPUT_RECIPES;
 	private static final ForgeConfigSpec SPEC;
 	
-	public static boolean useRoot = false;
+	public static final Predicate< Object > TAUTOLOGIC = o -> true;
 	
 	static
 	{
 		BUILDER = new ForgeConfigSpec.Builder( );
-//		USE_ROOT = BUILDER
-//			.comment( "Whether to use the command \"cmdextra\" as the root of the commands in this mod." )
-//			.define( "use_root" , false );
 		OUTPUT_PATH = BUILDER
-			.comment( "Directory where the reglist command writes its CSV files.", "Relative paths are resolved against the game directory." )
+			.comment( "Directory where the commands write its files.")
+			.comment( "Relative paths are resolved against the game directory." )
 			.define( "output_path", DEFAULT_OUTPUT_PATH );
+		OUTPUT_RECIPES = BUILDER
+			.comment( "Regexes of which recipes are output when loading.")
+			.defineList( "output_recipes", List.of( ), TAUTOLOGIC );
 		SPEC = BUILDER.build( );
 	}
 	
 	@SubscribeEvent
 	public static void onConfigLoad( ModConfigEvent event )
-	{
-//		useRoot = USE_ROOT.get();
-	}
+	{ }
 	
 	public static ForgeConfigSpec spec( )
 	{
 		return SPEC;
 	}
 	
-	/**
-	 * @return the configured output directory as an absolute, normalised path
-	 */
-	@NotNull
-	public static Path outputDirectory( )
+	public static String getOutputPath( )
 	{
-		String configured;
-		try
-		{
-			configured = OUTPUT_PATH.get( );
-		}
-		catch( IllegalStateException ignored )
-		{
-			configured = DEFAULT_OUTPUT_PATH;
-		}
-		
-		if( configured == null || configured.isBlank( ) ) configured = DEFAULT_OUTPUT_PATH;
-		
-		Path path;
-		try
-		{
-			path = Paths.get( configured );
-		}
-		catch( InvalidPathException exception )
-		{
-			throw new IllegalArgumentException( "Invalid output_path: " + configured, exception );
-		}
-		
-		if( !path.isAbsolute( ) ) path = FMLPaths.GAMEDIR.get( ).resolve( path );
-		
-		return path.normalize( );
+		return OUTPUT_PATH.get();
+	}
+	
+	public static @NotNull List< Pattern > getOutputRecipes( )
+	{
+		List< Pattern > patterns = new ArrayList<>( );
+		OUTPUT_RECIPES.get( ).forEach( recipe -> {
+			try
+			{
+				patterns.add( Pattern.compile( recipe ) );
+			}
+			catch( PatternSyntaxException ignored )
+			{
+				CmdExtra.LOGGER.warn( "\"{}\" is not a valid regex" , recipe );
+			}
+		} );
+		return patterns;
 	}
 }

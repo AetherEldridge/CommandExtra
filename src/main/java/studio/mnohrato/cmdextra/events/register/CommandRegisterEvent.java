@@ -22,16 +22,14 @@ public class CommandRegisterEvent
 		RegListCommand.build( ),
 		SuicideCommand.build( ),
 		Tp2pCommand.build( ),
-		TpDimCommand.build( )
+		TpDimCommand.build( ),
+		ORecipesCommand.build()
 	);
 	
 	@SubscribeEvent
 	public static void onRegisterCommands( @NotNull RegisterCommandsEvent event )
 	{
 		CommandDispatcher< CommandSourceStack > disp = event.getDispatcher( );
-		for( LiteralArgumentBuilder< CommandSourceStack > command : COMMANDS )
-		{
-			disp.register( command );
-		}
+		for( LiteralArgumentBuilder< CommandSourceStack > command : COMMANDS ) disp.register( command );
 	}
 }
