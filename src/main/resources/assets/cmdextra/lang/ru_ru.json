@@ -1,0 +1,23 @@
+{
+  "commands.cmdextra.executer_not_found": "Executer Not Found",
+  "commands.cmdextra.tp2p.toplayer": "%s был телепортирован обратно к %s.",
+  "commands.cmdextra.tp2p.back": "%s был телепортирован обратно туда, откуда пришёл.",
+  "commands.cmdextra.tp2p.memorized": "Запомнено место, где находится %s. Вернёмся сюда в следующий раз с помощью \"§6/tp2p back§r\".",
+  "commands.cmdextra.tp2p.tolastdeath": "%s был телепортирован обратно к тому месту, где он умер в последний раз.",
+  "commands.cmdextra.tp2p.spawnpoint": "%s был телепортирован обратно к его/её точке возрождения.",
+  "commands.cmdextra.tp2p.help": "Использование:\n\"/tp2p <игрок>\": Телепортироваться к указанному игроку.\n\"/tp2p back\": Телепортироваться обратно в место, где вы в последний раз использовали \"/tp2p <игрок>\" или \"/tp2p spawnpoint\".\n\"/tp2p memorize\": Запомнить текущее место.\n\"/tp2p spawnpoint\": Телепортироваться к своей точке возрождения.\n\"/tp2p death\": Телепортироваться туда, где вы умерли в последний раз. Внимание: смертельная опасность все еще может присутствовать!",
+
+  "commands.cmdextra.suicide.warning": "§6Внимание: если сервер не сохраняет инвентарь игроков, ваши вещи могут исчезнуть.§r\nЕсли вы всё же хотите покончить с собой, введите \"/suicide ignore_warning\"",
+
+  "commands.cmdextra.banned_item.illegal_item_removed": "%s является запрещённым предметом на этом сервере.",
+
+  "commands.cmdextra.success": "Записано %1$s записей в %2$s файл(ы) в %3$s",
+  "commands.cmdextra.unknown_namespace": "Неизвестное пространство имён: %s",
+  "commands.cmdextra.unknown_type": "Неизвестный тип реестра: %s",
+  "commands.cmdextra.ambiguous_type": "Тип реестра '%1$s' неоднозначен: %2$s",
+  "commands.cmdextra.write_failed": "Не удалось записать список реестра: %s",
+
+  "commands.cmdextra.tpdim.to": "%s был телепортирован к %s в %s.",
+
+  "commands.cmdextra.orecipes.toggled_to": "Вывод рецептов теперь переключен на %s."
+}
