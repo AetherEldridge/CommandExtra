@@ -78,11 +78,17 @@ mixin {
 sourceSets.main.resources {srcDir 'src/generated/resources'}
 
 repositories {
+	flatDir {
+		dirs 'lib'
+	}
 }
 
 dependencies {
 	minecraft "net.minecraftforge:forge:1.20.1-47.4.20"
 	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+	
+	compileOnly files("lib/kubejs-forge-2001.6.5-build.16.jar")
+	compileOnly files("lib/rhino-forge-2001.2.3-build.10.jar")
 }
 
 tasks.named('processResources', ProcessResources).configure {

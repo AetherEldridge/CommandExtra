@@ -1,12 +1,10 @@
 {
-  "required": true,
+  "required": false,
   "minVersion": "0.8",
   "package": "studio.mnohrato.cmdextra.mixins",
   "compatibilityLevel": "JAVA_8",
   "refmap": "cmdextra.refmap.json",
-  "mixins": [
-    "RecipeManagerMixin"
-  ],
+  "mixins": [ "RecipeManagerMixin", "kubejs.RecipeJSMixin" ],
   "client": [
   ],
   "injectors": {

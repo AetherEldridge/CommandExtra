@@ -20,5 +20,5 @@
 
   "commands.cmdextra.tpdim.to": "%s has been teleported to %s in %s.",
 
-  "commands.cmdextra.orecipes.toggled_to": "Outputting recipes toggled to %s."
+  "commands.cmdextra.orecipes.toggled_to": "Recipes output is now toggled to %s."
 }
