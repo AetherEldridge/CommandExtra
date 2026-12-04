@@ -1,5 +1,7 @@
 package studio.mnohrato.cmdextra.util.file;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
@@ -14,6 +16,15 @@ import java.util.Map;
 
 public class RecipeOutput
 {
+	private static final Gson PRETTY_JSON;
+	
+	static
+	{
+		GsonBuilder builder = new GsonBuilder( );
+		builder.setPrettyPrinting();
+		PRETTY_JSON = builder.create();
+	}
+	
 	public static void dump( String dir, @NotNull Map< ResourceLocation, JsonElement > json )
 	{
 		for( Map.Entry< ResourceLocation, JsonElement > entry : json.entrySet( ) )
@@ -39,7 +50,7 @@ public class RecipeOutput
 				if( Files.notExists( file ) ) Files.createFile( file );
 				try( BufferedWriter writer = Files.newBufferedWriter( file, StandardCharsets.UTF_8 ) )
 				{
-					writer.write( v.toString( ) );
+					writer.write( PRETTY_JSON.toJson( v ) );
 				}
 			}
 			catch( Exception exception )
