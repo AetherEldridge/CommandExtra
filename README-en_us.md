@@ -8,12 +8,12 @@
 
 A command mod I wrote on a whim, just writing whatever came to mind, purely for the convenience of my own Minecraft circle, with limited ability to maintain it.
 
-~~Been very busy lately, will write related features and tutorials when I have time.~~
-
 If you find it useful or think it might be useful,
 I really appreciate your support, but unfortunately my coding skills are average, 
 so this project won’t have an official release. 
 You’ll have to clone it to the local and compile it yourself to get the mod JAR.
+
+## [Usage](doc/usage-en_us.md)
 
 ## Compatibility
 
