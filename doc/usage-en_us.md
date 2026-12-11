@@ -1,3 +1,5 @@
+> Machine-translated or AI-written, some words might not match the in-game terminology.
+
 # Mnohrato's Command Extra — Usage
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-green)

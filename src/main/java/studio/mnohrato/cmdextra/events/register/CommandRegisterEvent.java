@@ -23,7 +23,8 @@ public class CommandRegisterEvent
 		SuicideCommand.build( ),
 		Tp2pCommand.build( ),
 		TpDimCommand.build( ),
-		ORecipesCommand.build()
+		ORecipesCommand.build( ),
+		DependencyGraphCommand.build( )
 	);
 	
 	@SubscribeEvent

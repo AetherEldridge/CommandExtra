@@ -1,3 +1,5 @@
+> 机器翻译或AI编写，部分词汇可能不符合游戏内表述。
+
 # Mnohrato 的附加命令
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-green)

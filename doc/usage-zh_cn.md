@@ -1,3 +1,5 @@
+> 机器翻译或AI编写，部分词汇可能不符合游戏内表述。
+
 # Mnohrato 的附加命令 —— 使用方法
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-green)
@@ -107,6 +109,6 @@ output_path = "local/cmdextra"
 ```toml
 output_recipes = ["minecraft:.*"]
 ```
->如此处表示输出所有命名空间为 `minecraft` 的配方。
+> 如此处表示输出所有命名空间为 `minecraft` 的配方。
 
 ---

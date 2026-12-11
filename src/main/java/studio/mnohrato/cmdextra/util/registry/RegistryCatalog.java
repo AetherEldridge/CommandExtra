@@ -65,9 +65,6 @@ public final class RegistryCatalog
 	 * Collects all registries visible to the given server.
 	 */
 	@NotNull
-	@Contract(
-		value = "_ -> new"
-	)
 	public static RegistryCatalog of( @NotNull MinecraftServer server )
 	{
 		Map< ResourceLocation, Registry< ? > > registries = new TreeMap<>( Comparator.comparing( ResourceLocation::toString ) );
@@ -155,7 +152,9 @@ public final class RegistryCatalog
 		if( cached == null )
 		{
 			Set< String > discovered = new TreeSet<>( );
-			for( Registry< ? > registry : this.registries.values( ) ) for( ResourceLocation id : registry.keySet( ) ) discovered.add( id.getNamespace( ) );
+			for( Registry< ? > registry : this.registries.values( ) )
+				for( ResourceLocation id : registry.keySet( ) )
+					discovered.add( id.getNamespace( ) );
 			
 			cached = Collections.unmodifiableSet( discovered );
 			this.namespaces = cached;
