@@ -23,3 +23,17 @@ mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "kubejs"
+mandatory = false
+versionRange = "${kubejs_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+modId = "rhino"
+mandatory = false
+versionRange = "${rhino_version_range}"
+ordering = "NONE"
+side = "BOTH"
