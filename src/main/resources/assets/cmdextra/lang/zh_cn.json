@@ -19,5 +19,8 @@
 
   "commands.cmdextra.tpdim.to": "%s 传送到了 %s，位于维度 %s.",
 
-  "commands.cmdextra.orecipes.toggled_to": "输出已切换到 %s."
+  "commands.cmdextra.orecipes.toggled_to": "输出已切换到 %s.",
+
+  "commands.cmdextra.dependency_graph.success": "已将依赖图（%1$s 个模组，%2$s 条依赖）写入 %3$s",
+  "commands.cmdextra.dependency_graph.write_failed": "写入依赖图失败：%s"
 }

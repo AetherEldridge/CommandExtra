@@ -42,4 +42,27 @@ public class FileOutput
 		
 		return path.normalize( );
 	}
+	
+	/**
+	 * @return a path relative to the game directory when possible, otherwise its absolute form
+	 */
+	@NotNull
+	public static String displayPath( @NotNull Path path )
+	{
+		try
+		{
+			Path gameDirectory = FMLPaths.GAMEDIR.get( ).toAbsolutePath( ).normalize( );
+			Path absolute = path.toAbsolutePath( ).normalize( );
+			if( absolute.startsWith( gameDirectory ) )
+			{
+				Path relative = gameDirectory.relativize( absolute );
+				if( !relative.toString( ).isEmpty( ) ) return relative.toString( );
+			}
+			return absolute.toString( );
+		}
+		catch( Exception ignored )
+		{
+			return path.toString( );
+		}
+	}
 }

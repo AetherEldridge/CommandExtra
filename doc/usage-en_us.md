@@ -97,6 +97,26 @@ The output path is `${output_path}/orecipes/`, with a structure identical to the
 
 ---
 
+### Output Dependency Graph: `dependency_graph`
+
+<details>
+<summary>Click to expand/collapse</summary>
+
+Contains 0 parameters, requires permission level 2.
+
+- `/dependency_graph`: Outputs the mod dependency graph of the current runtime as a Mermaid file.
+
+The output path is `${output_path}/dependency_graph/<current time>.mmd`.
+
+Nodes represent mods, and arrows point from a mod to the mods it depends on. Solid arrows mean mandatory
+dependencies, dashed arrows mean optional ones. Node shapes indicate the runtime environment: `[]` for both sides,
+`([...])` for client only, and `{{...}}` for server only. `forge` and `minecraft` are not drawn; mods loaded through
+Jar-in-Jar are grouped in subgraphs.
+
+</details>
+
+---
+
 ## Config
 
 All outputs of this mod are under this path, with the next-level folder under the version folder as the root.
@@ -119,5 +139,16 @@ output_recipes = ["minecraft:.*"]
 ```
 
 > E.g. This means it outputs all recipes with the `minecraft` namespace.
+
+---
+
+Whether the `dependency_graph` command omits mods without any dependency relationship
+
+```toml
+[dependency_graph]
+ignore_isolated_mods = true
+```
+
+> When `true`, mods that are only connected to `forge` or `minecraft` (or not connected at all) are left out of the graph.
 
 ---

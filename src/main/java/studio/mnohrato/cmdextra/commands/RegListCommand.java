@@ -11,7 +11,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraftforge.fml.loading.FMLPaths;
 import org.jetbrains.annotations.NotNull;
 import studio.mnohrato.cmdextra.CmdExtra;
 import studio.mnohrato.cmdextra.util.file.FileOutput;
@@ -97,7 +96,7 @@ public class RegListCommand
 			Path output = FileOutput.outputDirectory( "reglist" );
 			RegistryExporter.Result result = RegistryExporter.export( output, namespace, types, allNamespaces, allTypes );
 			
-			String displayPath = displayPath( output );
+			String displayPath = FileOutput.displayPath( output );
 			int entries = result.entries( );
 			int files = result.files( );
 			source.sendSuccess( ( ) -> Component.translatable( "commands.cmdextra.success", entries, files, displayPath ), false );
@@ -158,26 +157,6 @@ public class RegListCommand
 				cachedRegistryAccess = access;
 			}
 			return cachedCatalog;
-		}
-	}
-	
-	@NotNull
-	private static String displayPath( @NotNull Path path )
-	{
-		try
-		{
-			Path gameDirectory = FMLPaths.GAMEDIR.get( ).toAbsolutePath( ).normalize( );
-			Path absolute = path.toAbsolutePath( ).normalize( );
-			if( absolute.startsWith( gameDirectory ) )
-			{
-				Path relative = gameDirectory.relativize( absolute );
-				if( !relative.toString( ).isEmpty( ) ) return relative.toString( );
-			}
-			return absolute.toString( );
-		}
-		catch( Exception ignored )
-		{
-			return path.toString( );
 		}
 	}
 }

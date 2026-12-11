@@ -19,5 +19,8 @@
 
   "commands.cmdextra.tpdim.to": "%s был телепортирован к %s в %s.",
 
-  "commands.cmdextra.orecipes.toggled_to": "Вывод рецептов теперь переключен на %s."
+  "commands.cmdextra.orecipes.toggled_to": "Вывод рецептов теперь переключен на %s.",
+
+  "commands.cmdextra.dependency_graph.success": "Граф зависимостей записан (%1$s модов, %2$s связей) в %3$s",
+  "commands.cmdextra.dependency_graph.write_failed": "Не удалось записать граф зависимостей: %s"
 }

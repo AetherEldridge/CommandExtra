@@ -18,6 +18,7 @@ public final class Config
 	private static final ForgeConfigSpec.Builder BUILDER;
 	private static final ForgeConfigSpec.ConfigValue< String > OUTPUT_PATH;
 	private static final ForgeConfigSpec.ConfigValue< List< ? extends String > > OUTPUT_RECIPES;
+	private static final ForgeConfigSpec.BooleanValue IGNORE_ISOLATED_MODS;
 	private static final ForgeConfigSpec SPEC;
 	
 	public static final Predicate< Object > TAUTOLOGIC = o -> true;
@@ -32,6 +33,10 @@ public final class Config
 		OUTPUT_RECIPES = BUILDER
 			.comment( "Regexes of which recipes are output when loading.")
 			.defineList( "output_recipes", List.of( ), TAUTOLOGIC );
+		IGNORE_ISOLATED_MODS = BUILDER
+			.comment( "Whether /dependency_graph omits mods that have no dependency relationship with any other mod.")
+			.comment( "Dependencies on forge and minecraft are ignored when checking this." )
+			.define( "dependency_graph.ignore_isolated_mods", true );
 		SPEC = BUILDER.build( );
 	}
 	
@@ -63,5 +68,17 @@ public final class Config
 			}
 		} );
 		return patterns;
+	}
+	
+	public static boolean getDependencyGraphIgnoreIsolatedMods( )
+	{
+		try
+		{
+			return IGNORE_ISOLATED_MODS.get( );
+		}
+		catch( IllegalStateException ignored )
+		{
+			return true;
+		}
 	}
 }

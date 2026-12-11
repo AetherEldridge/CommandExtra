@@ -78,6 +78,12 @@ mixin {
 sourceSets.main.resources {srcDir 'src/generated/resources'}
 
 repositories {
+	maven {
+		url "https://cursemaven.com"
+		content {
+			includeGroup "curse.maven"
+		}
+	}
 	flatDir {
 		dirs 'lib'
 	}
@@ -86,6 +92,15 @@ repositories {
 dependencies {
 	minecraft "net.minecraftforge:forge:1.20.1-47.4.20"
 	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+	
+	[
+		"curse.maven:create-328085:7178761",
+		"curse.maven:chunky-pregenerator-forge-485681:5320028",
+		"curse.maven:xaeros-minimap-263420:9067172",
+		"curse.maven:xaeros-world-map-317780:8698646"
+	].forEach {
+		runtimeOnly fg.deobf(it)
+	}
 	
 	compileOnly files("lib/kubejs-forge-2001.6.5-build.16.jar")
 	compileOnly files("lib/rhino-forge-2001.2.3-build.10.jar")

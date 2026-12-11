@@ -64,7 +64,7 @@
 
 - `/reglist <命名空间> <类型>`: 将当前游戏注册表中，指定命名空间，指定类型的注册项输出到指定路径。
   - `<命名空间>` 参数可以有特殊值 `all_namespace`，代指所有命名空间
-  - `<命名空间>` 参数可以有特殊值 `all_type`，代指所有类型
+  - `<类型>` 参数可以有特殊值 `all_type`，代指所有类型
 
 输出的目标路径为，`${output_path}/reglist/${<命名空间>}/${<类型>}.csv`
 
@@ -92,6 +92,23 @@
 
 ---
 
+### 输出依赖图：`dependency_graph`
+
+<details>
+<summary>点击展开/折叠</summary>
+
+包含 0 个参数，需要权限 2。
+
+- `/dependency_graph`: 将当前运行环境中的模组依赖图输出为 Mermaid 文件。
+
+输出路径为 `${output_path}/dependency_graph/<当前时间>.mmd`。
+
+图中节点表示模组，箭头由模组指向其依赖的模组。实线表示强制依赖，虚线表示可选依赖。节点形状表示运行环境：`[]` 为通用，`([...])` 为仅客户端，`{{...}}` 为仅服务端。`forge` 与 `minecraft` 不绘制；通过 Jar-in-Jar 加载的模组会用子图包围。
+
+</details>
+
+---
+
 ## 配置
 
 此模组的所有输出都在此路径下，此路径以版本文件夹的下一级目录为根。
@@ -110,5 +127,14 @@ output_path = "local/cmdextra"
 output_recipes = ["minecraft:.*"]
 ```
 > 如此处表示输出所有命名空间为 `minecraft` 的配方。
+
+---
+
+`dependency_graph` 命令是否忽略没有任何依赖关系的模组（与 `forge`、`minecraft` 的依赖不计入）
+```toml
+[dependency_graph]
+ignore_isolated_mods = true
+```
+> 仅在为 `true` 时，只与 `forge` 或 `minecraft` 相连（或完全孤立）的模组不会出现在图中。
 
 ---
