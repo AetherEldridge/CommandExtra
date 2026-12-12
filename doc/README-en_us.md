@@ -16,7 +16,7 @@ I really appreciate your support, but unfortunately my coding skills are average
 so this project won’t have an official release.
 You’ll have to clone it to the local and compile it yourself to get the mod JAR.
 
-## [Usage](doc/usage-en_us.md)
+## [Usage](usage-en_us.md)
 
 ## Compatibility
 

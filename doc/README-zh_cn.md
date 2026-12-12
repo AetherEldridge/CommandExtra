@@ -14,7 +14,7 @@
 但可惜代码能力一般，这个项目不会发 release，
 还麻烦自行把这个 clone 到本地编译获取模组 JAR。
 
-## [使用方法](doc/usage-zh_cn.md)
+## [使用方法](usage-zh_cn.md)
 
 ## 兼容性
 
