@@ -8,6 +8,8 @@
 
 ## Commands
 
+> Hint: If you cannot find some command, you can search for it as a subcommand of `cmdex`.
+
 ### Teleport to Player: `tp2p`
 
 <details>
