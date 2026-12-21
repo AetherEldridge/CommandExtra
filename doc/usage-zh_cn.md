@@ -105,7 +105,12 @@
 
 输出路径为 `${output_path}/dependency_graph/<当前时间>.mmd`。
 
-图中节点表示模组，箭头由模组指向其依赖的模组。实线表示强制依赖，虚线表示可选依赖。节点形状表示运行环境：`[]` 为通用，`([...])` 为仅客户端，`{{...}}` 为仅服务端。`forge` 与 `minecraft` 不绘制；通过 Jar-in-Jar 加载的模组会用子图包围。
+图中节点表示模组，箭头由模组指向其依赖的模组。实线表示强制依赖，虚线表示可选依赖。节点形状表示运行环境：
+- `[...]` 为通用，
+- `([...])` 为仅客户端，
+- `{{...}}` 为仅服务端。
+
+`forge` 与 `minecraft` 不绘制；通过 Jar-in-Jar 加载的模组会用子图包围。
 
 </details>
 
@@ -140,3 +145,11 @@ ignore_isolated_mods = true
 > 仅在为 `true` 时，只与 `forge` 或 `minecraft` 相连（或完全孤立）的模组不会出现在图中。
 
 ---
+
+<style>
+    details {
+        background-color: #333333;
+        margin: 1em 0.5em;
+        padding: 0.3em 1em;
+    }
+</style>

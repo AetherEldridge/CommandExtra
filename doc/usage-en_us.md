@@ -111,8 +111,12 @@ Contains 0 parameters, requires permission level 2.
 The output path is `${output_path}/dependency_graph/<current time>.mmd`.
 
 Nodes represent mods, and arrows point from a mod to the mods it depends on. Solid arrows mean mandatory
-dependencies, dashed arrows mean optional ones. Node shapes indicate the runtime environment: `[]` for both sides,
-`([...])` for client only, and `{{...}}` for server only. `forge` and `minecraft` are not drawn; mods loaded through
+dependencies, dashed arrows mean optional ones. Node shapes indicate the runtime environment: 
+- `[...]` for both sides,
+- `([...])` for client only, 
+- `{{...}}` for server only. 
+
+`forge` and `minecraft` are not drawn; mods loaded through
 Jar-in-Jar are grouped in subgraphs.
 
 </details>
@@ -154,3 +158,11 @@ ignore_isolated_mods = true
 > When `true`, mods that are only connected to `forge` or `minecraft` (or not connected at all) are left out of the graph.
 
 ---
+
+<style>
+    details {
+        background-color: #333333;
+        margin: 1em 0.5em;
+        padding: 0.3em 1em;
+    }
+</style>
