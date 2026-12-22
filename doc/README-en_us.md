@@ -47,6 +47,6 @@ gradlew build
 ## Copyright
 
 - This project is open-source under the GNU General Public License version 3 or later.
-  For details, please read the [LICENSE](LICENSE) file.
+  For details, please read the [LICENSE](../LICENSE) file.
 - For mod pack authors, you can freely include this mod in your pack and also use it to help design packs or mods, and
   aside from actions allowed by the license, there’s no need to release the pack under the same license.
