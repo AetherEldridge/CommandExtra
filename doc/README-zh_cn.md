@@ -6,6 +6,9 @@
 ![Loader](https://img.shields.io/badge/Forge-47.4.20-orange)
 ![License](https://img.shields.io/badge/License-GPLv3+-yellow)
 
+![KubeJS](https://img.shields.io/badge/KubeJS-2001+-darkblue)
+![Rhino](https://img.shields.io/badge/Rhino-2001+-darkgray)
+
 ## 简介
 
 随手写的命令模组，想到什么写什么，纯粹为了自己的 Minecraft 圈子方便而写，维护能力有限。
@@ -19,8 +22,11 @@
 ## 兼容性
 
 - 此模组使用 Forge 47.4.20 与 Minecraft 1.20.1 编写
+- 同时，以下依赖是可选的
+  - KubeJS 版本 2001 或更高。
+  - Rhino 版本 2001 或更高。
 - 版本相近的相关依赖项虽然理应能够正常运行，但不保证能避免一切严重问题。
-- 暂时没有发现不兼容模组
+- 暂时没有发现不兼容模组（正如我刚才所说，这个模组是随手写的，能跑起来就是能兼容）
 
 ## 构建
 

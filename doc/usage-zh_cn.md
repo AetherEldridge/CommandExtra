@@ -6,6 +6,9 @@
 ![Loader](https://img.shields.io/badge/Forge-47.4.20-orange)
 ![License](https://img.shields.io/badge/License-GPLv3+-yellow)
 
+![KubeJS](https://img.shields.io/badge/KubeJS-2001+-darkblue)
+![Rhino](https://img.shields.io/badge/Rhino-2001+-darkgray)
+
 ## 命令
 
 > 提示：
