@@ -27,16 +27,20 @@ public final class Config
 	{
 		BUILDER = new ForgeConfigSpec.Builder( );
 		OUTPUT_PATH = BUILDER
-			.comment( "Directory where the commands write its files.")
+			.comment( "Directory where the commands write its files." )
 			.comment( "Relative paths are resolved against the game directory." )
 			.define( "output_path", DEFAULT_OUTPUT_PATH );
+		BUILDER.push( "orecipes" );
 		OUTPUT_RECIPES = BUILDER
-			.comment( "Regexes of which recipes are output when loading.")
+			.comment( "Regexes of which recipes are output when loading." )
 			.defineList( "output_recipes", List.of( ), TAUTOLOGIC );
+		BUILDER.pop( );
+		BUILDER.push( "dependency_graph" );
 		IGNORE_ISOLATED_MODS = BUILDER
-			.comment( "Whether /dependency_graph omits mods that have no dependency relationship with any other mod.")
+			.comment( "Whether /dependency_graph omits mods that have no dependency relationship with any other mod." )
 			.comment( "Dependencies on forge and minecraft are ignored when checking this." )
 			.define( "dependency_graph.ignore_isolated_mods", true );
+		BUILDER.pop( );
 		SPEC = BUILDER.build( );
 	}
 	
@@ -51,7 +55,7 @@ public final class Config
 	
 	public static String getOutputPath( )
 	{
-		return OUTPUT_PATH.get();
+		return OUTPUT_PATH.get( );
 	}
 	
 	public static @NotNull List< Pattern > getOutputRecipes( )
@@ -64,7 +68,7 @@ public final class Config
 			}
 			catch( PatternSyntaxException ignored )
 			{
-				CmdExtra.LOGGER.warn( "\"{}\" is not a valid regex" , recipe );
+				CmdExtra.LOGGER.warn( "\"{}\" is not a valid regex", recipe );
 			}
 		} );
 		return patterns;

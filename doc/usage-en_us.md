@@ -8,7 +8,22 @@
 
 ## Commands
 
-> Hint: If you cannot find some command, you can search for it as a subcommand of `cmdex`.
+> Tip:
+> - Some developer helper commands don’t need to be typed quickly during actual gameplay. To avoid conflicts with main
+    commands, these commands are added as subcommands under `cmdex`.
+> - Commands that are used frequently in the game, like `suicide` or `tp2p`, are not included.
+> - If you can’t find a certain command, try looking for it among the `cmdex` subcommands.
+
+All outputs of this mod are under this path, with the next-level folder under the version folder as the root.
+
+```toml
+output_path = "local/cmdextra"
+```
+
+> For example:
+>
+> Files output by `reglist` are under `local/cmdextra/reglist`,
+> files output by `orecipes` are under `local/cmdextra/orecipes`, and so on.
 
 ### Teleport to Player: `tp2p`
 
@@ -67,8 +82,8 @@ Contains 2 parameters, requires permission level 2.
 
 - `/reglist <namespace> <type>`: Outputs the registry entries of the specified namespace and type from the current game
   registry to the specified path.
-  - The `<namespace>` parameter can have the special value `all_namespace`, which means all namespaces.
-  - The `<type>` parameter can have the special value `all_type`, which means all types.
+    - The `<namespace>` parameter can have the special value `all_namespace`, which means all namespaces.
+    - The `<type>` parameter can have the special value `all_type`, which means all types.
 
 The output path is `${output_path}/reglist/${<namespace>}/${<type>}.csv`
 
@@ -95,6 +110,17 @@ The state is `false` every time the game starts.
 
 The output path is `${output_path}/orecipes/`, with a structure identical to the `data` folder in the datapack.
 
+#### Related Config(s)
+
+`orecipes` command uses the following list of regular expressions
+
+```toml
+output_recipes = ["minecraft:.*"]
+```
+
+> E.g. This means it outputs all recipes with the `minecraft` namespace.
+
+
 </details>
 
 ---
@@ -111,51 +137,27 @@ Contains 0 parameters, requires permission level 2.
 The output path is `${output_path}/dependency_graph/<current time>.mmd`.
 
 Nodes represent mods, and arrows point from a mod to the mods it depends on. Solid arrows mean mandatory
-dependencies, dashed arrows mean optional ones. Node shapes indicate the runtime environment: 
+dependencies, dashed arrows mean optional ones. Node shapes indicate the runtime environment:
+
 - `[...]` for both sides,
-- `([...])` for client only, 
-- `{{...}}` for server only. 
+- `([...])` for client only,
+- `{{...}}` for server only.
 
 `forge` and `minecraft` are not drawn; mods loaded through
 Jar-in-Jar are grouped in subgraphs.
 
-</details>
-
----
-
-## Config
-
-All outputs of this mod are under this path, with the next-level folder under the version folder as the root.
-
-```toml
-output_path = "local/cmdextra"
-```
-
-> For example:
->
-> Files output by `reglist` are under `local/cmdextra/reglist`,
-> files output by `orecipes` are under `local/cmdextra/orecipes`, and so on.
-
----
-
-`orecipes` command uses the following list of regular expressions
-
-```toml
-output_recipes = ["minecraft:.*"]
-```
-
-> E.g. This means it outputs all recipes with the `minecraft` namespace.
-
----
+#### Related config(s)
 
 Whether the `dependency_graph` command omits mods without any dependency relationship
 
 ```toml
-[dependency_graph]
 ignore_isolated_mods = true
 ```
 
-> When `true`, mods that are only connected to `forge` or `minecraft` (or not connected at all) are left out of the graph.
+> When `true`, mods that are only connected to `forge` or `minecraft` (or not connected at all) are left out of the
+> graph.
+
+</details>
 
 ---
 

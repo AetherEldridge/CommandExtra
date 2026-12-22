@@ -8,7 +8,21 @@
 
 ## 命令
 
-> 提示：如果无法找到某个命令，可以尝试在 `cmdex` 的子命令中查找。
+> 提示：
+> - 有些开发者辅助性的命令不需要实际游玩时快速输入，为了防止根命令重名，这些命令会作为 `cmdex` 的子命令加入。
+> - 诸如 `suicide`，`tp2p` 等游戏中需要大量使用的命令则不会放入。
+> - 如果无法找到某个命令，可以尝试在 `cmdex` 的子命令中查找。
+
+此模组的所有输出都在此路径下，此路径以版本文件夹的下一级目录为根。
+
+```toml
+output_path = "local/cmdextra"
+```
+
+> 如此处：
+>
+> `reglist` 输出的文件在 `local/cmdextra/reglist` 下，
+> `orecipes` 输出的文件在 `local/cmdextra/orecipes` 下，以此类推。
 
 ### 传送到玩家：`tp2p`
 
@@ -65,8 +79,8 @@
 包含 2 个参数，需要权限 2。
 
 - `/reglist <命名空间> <类型>`: 将当前游戏注册表中，指定命名空间，指定类型的注册项输出到指定路径。
-  - `<命名空间>` 参数可以有特殊值 `all_namespace`，代指所有命名空间
-  - `<类型>` 参数可以有特殊值 `all_type`，代指所有类型
+    - `<命名空间>` 参数可以有特殊值 `all_namespace`，代指所有命名空间
+    - `<类型>` 参数可以有特殊值 `all_type`，代指所有类型
 
 输出的目标路径为，`${output_path}/reglist/${<命名空间>}/${<类型>}.csv`
 
@@ -90,6 +104,17 @@
 
 输出的目标路径为，`${output_path}/orecipes/`，输出结构和数据包 `data` 目录下的相同
 
+### 相关配置
+
+`orecipes` 命令使用的正则表达式列表
+
+```toml
+output_recipes = ["minecraft:.*"]
+```
+
+> 如此处表示输出所有命名空间为 `minecraft` 的配方。
+
+
 </details>
 
 ---
@@ -106,43 +131,25 @@
 输出路径为 `${output_path}/dependency_graph/<当前时间>.mmd`。
 
 图中节点表示模组，箭头由模组指向其依赖的模组。实线表示强制依赖，虚线表示可选依赖。节点形状表示运行环境：
+
 - `[...]` 为通用，
 - `([...])` 为仅客户端，
 - `{{...}}` 为仅服务端。
 
 `forge` 与 `minecraft` 不绘制；通过 Jar-in-Jar 加载的模组会用子图包围。
 
-</details>
-
----
-
-## 配置
-
-此模组的所有输出都在此路径下，此路径以版本文件夹的下一级目录为根。
-```toml
-output_path = "local/cmdextra"
-```
-> 如此处：
-> 
-> `reglist` 输出的文件在 `local/cmdextra/reglist` 下，
-> `orecipes` 输出的文件在 `local/cmdextra/orecipes` 下，以此类推。
-
----
-
-`orecipes` 命令使用的正则表达式列表
-```toml
-output_recipes = ["minecraft:.*"]
-```
-> 如此处表示输出所有命名空间为 `minecraft` 的配方。
-
----
+### 相关配置
 
 `dependency_graph` 命令是否忽略没有任何依赖关系的模组（与 `forge`、`minecraft` 的依赖不计入）
+
 ```toml
 [dependency_graph]
 ignore_isolated_mods = true
 ```
+
 > 仅在为 `true` 时，只与 `forge` 或 `minecraft` 相连（或完全孤立）的模组不会出现在图中。
+
+</details>
 
 ---
 
